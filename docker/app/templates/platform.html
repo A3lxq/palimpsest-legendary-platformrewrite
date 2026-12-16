@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head><title>Platform rewrite hub</title></head>
+<body style="font-family: sans-serif; max-width: 640px; margin: 2em auto;">
+  <h1>Platform rewrite hub</h1>
+  <p><em>New for Build Six: a ground-up platform rewrite, with real
+  session/cart portability, real customization, real seller tooling.
+  (Marisol's notes on how "ground-up" it actually is are in a separate
+  file.)</em></p>
+
+  <h2>Restore a saved cart</h2>
+  <p>POST <code>{"cart_blob": "&lt;base64&gt;"}</code> to
+  <code>/cart/restore</code> -- restores a previously saved cart from
+  its portable serialized form.</p>
+
+  <h2>Preview a seller email template</h2>
+  <p>POST <code>{"template": "Hi (( seller_name )), ..."}</code> (Jinja2
+  double-curly syntax, substitute real braces) to
+  <code>/seller/&lt;seller_id&gt;/email-template/preview</code> --
+  renders it with the seller's own name filled in.</p>
+
+  <h2>Account preferences</h2>
+  <p>POST <code>{"settings": {"theme": "dark"}}</code> to
+  <code>/account/&lt;user_id&gt;/preferences</code> -- merges your
+  changes into your saved preferences. See them at
+  <code>/account/&lt;user_id&gt;/dashboard</code>.</p>
+
+  <p><a href="/">Home</a></p>
+</body>
+</html>
