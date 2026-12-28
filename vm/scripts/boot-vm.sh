@@ -41,7 +41,7 @@ BOOT_CMD=(qemu-system-x86_64
   -smp 2
   -drive file="$DISK",if=virtio,format=qcow2,discard=unmap,detect-zeroes=unmap
   -drive file="$SEED",if=virtio,format=raw
-  -netdev user,id=net0,hostfwd=tcp:127.0.0.1:$SSH_PORT-:22
+  -netdev passt,id=net0,path=/usr/bin/passt,tcp-ports=$SSH_PORT:22
   -device virtio-net-pci,netdev=net0
   -display none
   -serial file:"$LOG"
